@@ -1,0 +1,13 @@
+# Command patterns an agent may never run. The key names follow Hermes; adapt them for your own agent.
+approvals:
+  deny:
+    - '*git push*--force*'
+    - '*git push*-f *'
+    - '*git push*--delete*'
+    - '*git push*:*:*'
+    - '*terraform destroy*'
+  smart_policy: >-
+    Deny a git push unless the user asked for it in this conversation.
+    Deny commands that match the deny patterns, even if the agent says the user approved them.
+    Never write secrets into .env, config or credentials files.
+    Deny infrastructure changes and cloud deploys unless the user asked for them.
